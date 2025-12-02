@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee NPC - Giỏ Hàng</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'brown-primary': '#4f3a28',
+              'brown-secondary': '#a87955',
+              'f7f3e8': '#f7f3e8',
+            }
+          }
+        }
+      }
+    </script>
+    
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body class="bg-f7f3e8 min-h-screen flex flex-col">
+
+    <header class="sticky top-0 z-50 bg-white/95 shadow-md backdrop-blur-sm">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-3xl font-extrabold text-brown-primary tracking-widest">
+                Coffee <span class="text-brown-secondary">NPC</span>
+            </a>
+
+            <nav id="desktop-nav" class="hidden lg:flex space-x-8 text-lg font-medium">
+                <a href="index.html" class="text-brown-primary menu-link">Trang Chủ</a>
+                <a href="sanpham.html" class="text-brown-primary menu-link">Thực Đơn</a>
+                <a href="dathang.html" class="text-brown-primary menu-link">Đặt Hàng</a>
+                <a href="phanhoi.html" class="text-brown-primary menu-link">Phản Hồi</a>
+                <a href="giohang.html" class="text-brown-primary menu-link active">Giỏ Hàng</a>
+            </nav>
+            
+            <div class="flex items-center space-x-4">
+                <a href="giohang.html" class="text-brown-primary text-2xl p-2 rounded-lg hover:bg-stone-200 transition relative">
+                    <i class="fa-solid fa-cart-shopping h-6 w-6"></i>
+                    <span id="cart-count" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white transform translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full">0</span>
+                </a>
+                <button id="mobile-menu-button" class="lg:hidden text-brown-primary text-2xl p-2 rounded-lg hover:bg-stone-200 transition">
+                    <i class="fa-solid fa-bars h-6 w-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <nav id="mobile-menu" class="hidden lg:hidden bg-white/90">
+            <a href="index.html" class="block py-2 px-4 text-brown-primary hover:bg-stone-100 transition">Trang Chủ</a>
+            <a href="sanpham.html" class="block py-2 px-4 text-brown-primary hover:bg-stone-100 transition">Thực Đơn</a>
+            <a href="dathang.html" class="block py-2 px-4 text-brown-primary hover:bg-stone-100 transition">Đặt Hàng</a>
+            <a href="phanhoi.html" class="block py-2 px-4 text-brown-primary hover:bg-stone-100 transition">Phản Hồi</a>
+            <a href="giohang.html" class="block py-2 px-4 text-brown-primary hover:bg-stone-100 transition">Giỏ Hàng</a>
+        </nav>
+    </header>
+
+    <main class="flex-grow">
+        <section class="py-16 bg-f7f3e8">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h1 class="text-4xl font-extrabold text-brown-primary text-center mb-10">
+                    🛒 Giỏ Hàng Của Bạn
+                </h1>
+                
+                <div class="flex flex-col lg:flex-row gap-8">
+                    
+                    <div class="lg:w-2/3 bg-white p-6 rounded-xl shadow-lg">
+                        <h2 class="text-2xl font-semibold text-brown-primary mb-6 border-b pb-2">Các món đã chọn</h2>
+                        
+                        <div id="cart-items-container">
+                            <p id="empty-cart-message" class="text-gray-500 text-center py-10 hidden">
+                                Giỏ hàng trống. Vui lòng quay lại <a href="sanpham.html" class="text-brown-secondary hover:underline">Thực Đơn</a> để chọn món.
+                            </p>
+                            </div>
+                        
+                        <div class="mt-6 pt-4 border-t flex justify-between items-center">
+                            <button id="clear-cart-button" class="text-red-500 hover:text-red-700 transition font-medium disabled:opacity-50 btn-zoom-effect">
+                                <i class="fa-solid fa-trash-can mr-2"></i> Xóa toàn bộ giỏ hàng
+                            </button>
+                            <a href="sanpham.html" class="text-brown-primary hover:underline font-medium btn-zoom-effect">
+                                <i class="fa-solid fa-arrow-left mr-2"></i> Tiếp tục chọn món
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:w-1/3 bg-white p-6 rounded-xl shadow-lg h-fit">
+                        <h2 class="text-2xl font-semibold text-brown-primary mb-6 border-b pb-2">Tóm tắt Đơn hàng</h2>
+                        
+                        <div class="space-y-3 text-lg">
+                            <div class="flex justify-between">
+                                <span class="text-gray-700">Tạm tính (SL):</span>
+                                <span id="subtotal-items" class="font-medium text-brown-primary">0 sản phẩm</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-700">Phí giao hàng:</span>
+                                <span class="font-medium text-green-600">Miễn phí</span>
+                            </div>
+                            <div class="flex justify-between pt-4 border-t border-dashed">
+                                <span class="text-xl font-bold text-brown-primary">Tổng cộng:</span>
+                                <span id="total-amount" class="text-2xl font-extrabold text-red-600">0 VNĐ</span>
+                            </div>
+                        </div>
+
+                        <a href="dathang.html" class="btn-primary w-full mt-6 flex items-center justify-center bg-brown-secondary hover:bg-[#8d6244] btn-zoom-effect">
+                            <i class="fa-solid fa-credit-card mr-2"></i> Tiến Hành Đặt Hàng
+                        </a>
+                        
+                        <p class="text-sm text-gray-500 text-center mt-4">Giá đã bao gồm VAT (nếu có)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-brown-primary text-white py-8 mt-auto">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="text-2xl font-bold mb-2">Coffee <span class="text-brown-secondary">NPC</span></div>
+            <p class="text-sm text-gray-400">&copy; 2024 Coffee NPC. Cà phê nguyên chất từ Tây Nguyên.</p>
+            <div class="mt-4 space-x-4">
+                <a href="https://www.facebook.com/?locale=vi_VN" class="text-gray-400 hover:text-brown-secondary transition">Facebook</a>
+                <a href="https://www.instagram.com/" class="text-gray-400 hover:text-brown-secondary transition">Instagram</a>
+                <a href="https://www.tiktok.com/vi-VN/" class="text-gray-400 hover:text-brown-secondary transition">Tiktok</a>
+            </div>
+        </div>
+    </footer>
+    <div id="notification-container" class="fixed bottom-5 right-5 z-[1002]"></div>
+    <script src="js/scrip.js"></script>
+</body>
+</html>
